@@ -108,6 +108,19 @@ if(USE_CRYPTO STREQUAL "libsodium")
 		)
 endif()
 
+if(USE_CRYPTO STREQUAL "mbedTLS")
+	set(GNS_CRYPTO_DEFINES ${GNS_CRYPTO_DEFINES} VALVE_CRYPTO_MBEDTLS VALVE_CRYPTO_25519_DONNA ED25519_REFHASH)
+	set(GNS_CRYPTO_SRCS ${GNS_CRYPTO_SRCS}
+		"common/crypto_mbedtls.cpp"
+
+		"common/crypto_25519_donna.cpp"
+		"external/curve25519-donna/curve25519.c"
+		"external/curve25519-donna/curve25519_VALVE_sse2.c"
+		"external/ed25519-donna/ed25519_VALVE.c"
+		"external/ed25519-donna/ed25519_VALVE_sse2.c"
+		)
+endif()
+
 macro(check_submodule SUBMODULE_PATH TESTFILE)
 	if (NOT EXISTS ${TESTFILE} AND EXISTS "${CMAKE_SOURCE_DIR}/.git" )
 		find_package(Git QUIET)
@@ -220,6 +233,12 @@ function(gns_set_target_crypto_properties TGT)
 			)
 	endif()
 
+	if(USE_CRYPTO STREQUAL "mbedTLS")
+		target_link_libraries(${TGT} PUBLIC
+			mbedcrypto
+			)
+	endif()
+
 	target_compile_definitions(${TGT} PRIVATE
 		ENABLE_OPENSSLCONNECTION # !KLUDGE! This is for some weird 25519 thing, somebody using the wrong define
 		${GNS_CRYPTO_DEFINES}
@@ -325,6 +344,7 @@ macro(set_clientlib_target_properties GNS_TARGET)
 		#if(USE_STEAMWEBRTC AND NOT STEAMWEBRTC_USE_STATIC_LIBS)
 		#	target_link_libraries(${GNS_TARGET} PRIVATE dl)
 		#endif()
+	elseif(CMAKE_SYSTEM_NAME MATCHES Android)
 	elseif(CMAKE_SYSTEM_NAME MATCHES Darwin)
 		#if(USE_STEAMWEBRTC AND NOT STEAMWEBRTC_USE_STATIC_LIBS)
 		#	target_link_libraries(${GNS_TARGET} PRIVATE dl)

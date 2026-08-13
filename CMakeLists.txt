@@ -54,7 +54,7 @@ option(Protobuf_USE_STATIC_LIBS "Link with protobuf statically" OFF)
 #
 # Primary crypto library (for AES, SHA256, etc)
 #
-set(useCryptoOptions OpenSSL libsodium BCrypt)
+set(useCryptoOptions OpenSSL libsodium BCrypt mbedTLS)
 set(USE_CRYPTO "OpenSSL" CACHE STRING "Crypto library to use for AES/SHA256")
 set_property(CACHE USE_CRYPTO PROPERTY STRINGS ${useCryptoOptions})
 
@@ -153,6 +153,8 @@ function(set_target_common_gns_properties TGT)
 
 	if(CMAKE_SYSTEM_NAME MATCHES Linux)
 		target_compile_definitions(${TGT} PUBLIC LINUX)
+	elseif(CMAKE_SYSTEM_NAME MATCHES Android)
+		target_compile_definitions(${TGT} PUBLIC LINUX ANDROID)
 	elseif(CMAKE_SYSTEM_NAME MATCHES Darwin)
 		target_compile_definitions(${TGT} PUBLIC OSX)
 	elseif(CMAKE_SYSTEM_NAME MATCHES FreeBSD)
