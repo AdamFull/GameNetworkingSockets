@@ -623,6 +623,11 @@ inline bool AddrEqual( const SteamNetworkingIPAddr &s, const netadr_t &n )
 		return false;
 	switch ( n.GetType() )
 	{
+		case k_EIPTypeInvalid:
+		case k_EIPTypeLoopbackDeprecated:
+		case k_EIPTypeBroadcastDeprecated:
+			return false;
+
 		case k_EIPTypeV4:
 			return s.GetIPv4() == n.GetIPv4();
 

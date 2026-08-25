@@ -104,6 +104,11 @@ int ClassifyIP( const CIPAddress &ip )
 {
 	switch ( ip.GetType() )
 	{
+		case k_EIPTypeInvalid:
+		case k_EIPTypeLoopbackDeprecated:
+		case k_EIPTypeBroadcastDeprecated:
+			break;
+
 		case k_EIPTypeV4:
 		{
 			uint32 ipv4 = ip.GetIPv4();  // host order: first octet in bits 31-24

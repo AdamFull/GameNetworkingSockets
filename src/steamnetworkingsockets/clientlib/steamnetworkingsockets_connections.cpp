@@ -2631,6 +2631,10 @@ void CSteamNetworkConnectionBase::SetState( ESteamNetworkingConnectionState eNew
 			// And we shouldn't mark stats object as ready until we go connected
 			Assert( m_statsEndToEnd.IsDisconnected() );
 			break;
+
+		case k_ESteamNetworkingConnectionState__Force32Bit:
+			Assert( false );
+			break;
 	}
 
 	// Finally, hook for derived class to take action.  But not if we're dead

@@ -53,6 +53,7 @@ const char *GetAvailabilityString( ESteamNetworkingAvailability a )
 {
 	switch ( a )
 	{
+		case k_ESteamNetworkingAvailability_Unknown: return "Unknown";
 		case k_ESteamNetworkingAvailability_CannotTry: return "Dependency unavailable";
 		case k_ESteamNetworkingAvailability_Failed: return "Failed";
 		case k_ESteamNetworkingAvailability_Waiting: return "Waiting";
@@ -61,6 +62,7 @@ const char *GetAvailabilityString( ESteamNetworkingAvailability a )
 		case k_ESteamNetworkingAvailability_NeverTried: return "Not Attempted";
 		case k_ESteamNetworkingAvailability_Attempting: return "Attempting";
 		case k_ESteamNetworkingAvailability_Current: return "OK";
+		case k_ESteamNetworkingAvailability__Force32bit: break;
 	}
 
 	Assert( false );

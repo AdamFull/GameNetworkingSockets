@@ -1925,6 +1925,9 @@ static ConfigValue<T> *EvaluateScopeConfigValue( GlobalConfigValueEntry *pEntry,
 			break;
 		}
 
+		case k_ESteamNetworkingConfigScope__Force32Bit:
+			Assert( false );
+			break;
 	}
 
 	// Bad scope argument
@@ -2240,6 +2243,9 @@ bool CSteamNetworkingUtils::SetConfigValue( ESteamNetworkingConfigValue eValue,
 			return true;
 		}
 
+		default:
+			// All other values use the generic config table below.
+			break;
 	}
 
 	GlobalConfigValueEntry *pEntry = FindConfigValueEntry( eValue );
@@ -2255,6 +2261,7 @@ bool CSteamNetworkingUtils::SetConfigValue( ESteamNetworkingConfigValue eValue,
 		case k_ESteamNetworkingConfig_Float: return SetConfigValueTyped<float>( pEntry, eScopeType, scopeObj, eDataType, pValue );
 		case k_ESteamNetworkingConfig_String: return SetConfigValueTyped<std::string>( pEntry, eScopeType, scopeObj, eDataType, pValue );
 		case k_ESteamNetworkingConfig_Ptr: return SetConfigValueTyped<void *>( pEntry, eScopeType, scopeObj, eDataType, pValue );
+		case k_ESteamNetworkingConfigDataType__Force32Bit: break;
 	}
 
 	Assert( false );
@@ -2298,6 +2305,7 @@ ESteamNetworkingGetConfigValueResult CSteamNetworkingUtils::GetConfigValue(
 		case k_ESteamNetworkingConfig_Float: return GetConfigValueTyped<float>( pEntry, eScopeType, scopeObj, pResult, cbResult );
 		case k_ESteamNetworkingConfig_String: return GetConfigValueTyped<std::string>( pEntry, eScopeType, scopeObj, pResult, cbResult );
 		case k_ESteamNetworkingConfig_Ptr: return GetConfigValueTyped<void *>( pEntry, eScopeType, scopeObj, pResult, cbResult );
+		case k_ESteamNetworkingConfigDataType__Force32Bit: break;
 	}
 
 	Assert( false ); // FIXME
@@ -2323,9 +2331,11 @@ static bool BEnumerateConfigValue( const GlobalConfigValueEntry *pVal, bool bEnu
 		case k_ESteamNetworkingConfig_Unencrypted:
 		case k_ESteamNetworkingConfig_SDRClient_FakeClusterPing:
 			return bEnumerateDevVars;
-	}
 
-	return true;
+		default:
+			// All remaining registered values are generically editable.
+			return true;
+	}
 }
 
 const char *CSteamNetworkingUtils::GetConfigValueInfo( ESteamNetworkingConfigValue eValue, ESteamNetworkingConfigDataType *pOutDataType, ESteamNetworkingConfigScope *pOutScope )
